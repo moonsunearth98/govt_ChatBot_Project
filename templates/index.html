@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Governance Chatbot-Support</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        #container {
+            margin: 0 auto;
+            max-width: 600px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #chat_history {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            max-height: 400px;
+            overflow-y: scroll;
+        }
+
+        form {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        input[type=text] {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        button[type=submit] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button[type=submit]:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container1">
+        <div class="text-center">
+            <center>
+            <img src="data:image/png;base64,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" alt="Logo" class="logo">
+            </center>
+        </div>
+    <div id="container">
+        <h1>E-Governance Chatbot-Support</h1>
+        <div id="chat_history"></div>
+        <form action="/process" method="post">
+            <input type="text" name="user_input" id="user_input" placeholder="Type your message" required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.querySelector('form');
+        const user_input = form.user_input;
+        const chat_history = document.getElementById('chat_history');
+
+        function update_chat_history() {
+            chat_history.innerHTML = '';
+            fetch('/process',
+            {
+                method: 'POST',
+                body: new FormData(form)
+            }).then(res => res.json()).then(data => {
+                data.chat_history.forEach(message => {
+                    const p = document.createElement('p');
+                    p.textContent = message;
+                    chat_history.appendChild(p);
+                });
+                chat_history.scrollTop = chat_history.scrollHeight;
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            update_chat_history();
+            user_input.value = '';
+        });
+
+        // Trigger the initial message
+        update_chat_history();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
